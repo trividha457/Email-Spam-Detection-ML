@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Dataset - Spam Detection{% endblock %}
+
+{% block content %}
+    <div class="upload-container">
+        <header>
+            <h2>Upload Dataset</h2>
+        </header>
+
+        <!-- Form for dataset upload -->
+        <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+            <div class="input-group">
+                <label for="dataset">Choose a CSV File</label>
+                <input type="file" name="dataset" id="dataset" accept=".csv" required>
+            </div>
+            <button type="submit">Upload Dataset</button>
+        </form>
+
+        <!-- Success message after successful upload -->
+        {% if success_message %}
+            <div class="flash-message success">
+                <p>{{ success_message }}</p>
+            </div>
+        {% endif %}
+
+        <!-- Accuracy display after model training -->
+        {% if accuracy is not none %}
+            <div class="accuracy-container">
+                <h3>Model Accuracy:</h3>
+                <p>{{ accuracy }}%</p>
+                <img src="{{ url_for('static', filename='images/accuracy.png') }}" alt="Accuracy Graph">
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

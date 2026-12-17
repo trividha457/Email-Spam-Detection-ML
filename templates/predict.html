@@ -1,0 +1,18 @@
+<!-- templates/predict.html -->
+{% extends 'base.html' %}
+
+{% block title %}Predict Spam - Spam Detection{% endblock %}
+
+{% block content %}
+    <div class="predict-container">
+        <h2>Predict Spam</h2>
+        <form action="{{ url_for('predict') }}" method="POST">
+            <textarea name="message" placeholder="Enter your message here..." required></textarea>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if prediction %}
+            <h3>Prediction: {{ prediction }}</h3>
+        {% endif %}
+    </div>
+{% endblock %}

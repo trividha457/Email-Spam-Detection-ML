@@ -1,0 +1,34 @@
+<!-- templates/base.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Spam Detection{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Navigation bar or header -->
+        <header>
+            <h1>Welcome to Spam Detection System</h1>
+            <nav>
+                <a href="{{ url_for('upload') }}" class="button">Upload Dataset</a>
+                <a href="{{ url_for('predict') }}" class="button">Predict Spam</a>
+                <a href="{{ url_for('accuracy_page') }}" class="button">View Accuracy</a>
+                <a href="{{ url_for('logout') }}" class="button logout">Logout</a>
+            </nav>
+        </header>
+
+        <!-- Content of the page (each page will define its content in the block below) -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Optional footer -->
+        <footer>
+            <p>&copy; 2025 Spam Detection System. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

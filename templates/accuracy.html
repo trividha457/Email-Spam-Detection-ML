@@ -1,0 +1,11 @@
+<!-- templates/accuracy.html -->
+{% extends 'base.html' %}
+
+{% block title %}Accuracy - Spam Detection{% endblock %}
+
+{% block content %}
+    <div class="accuracy-container">
+        <h2>Model Accuracy</h2>
+        <img src="{{ url_for('static', filename='images/accuracy.png') }}" alt="Accuracy Chart">
+    </div>
+{% endblock %}
